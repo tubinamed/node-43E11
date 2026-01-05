@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>43:11 // JIGOKU INDEX</title>
+  <meta name="robots" content="noindex,nofollow" />
+
+  <style>
+    :root{
+      --bg:#050505; --fg:#f2f2f2; --muted:#9a9a9a; --line:#1a1a1a;
+      --red:#ff2b2b; --panel:#0b0b0b;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; background:var(--bg); color:var(--fg);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono","Courier New", monospace;
+      letter-spacing:.2px;
+    }
+    .wrap{max-width:780px;margin:0 auto;padding:22px 16px 48px;}
+    .top{
+      display:flex;justify-content:space-between;gap:12px;align-items:flex-start;
+      border:1px solid var(--line);
+      background:linear-gradient(180deg,#070707,#040404);
+      padding:14px 14px 12px;
+    }
+    .brand{line-height:1.1}
+    .brand .t{font-size:18px;font-weight:700}
+    .brand .s{font-size:12px;color:var(--muted);margin-top:6px}
+    .sig{text-align:right;line-height:1.1}
+    .sig .clock{font-size:18px;color:var(--red);font-weight:800;letter-spacing:1px}
+    .sig .node{font-size:12px;color:var(--muted);margin-top:6px}
+
+    .notice,.status,.panel,.gate{
+      margin-top:14px;border:1px solid var(--line);background:var(--panel);padding:12px 14px;
+    }
+    .notice .cmd{font-weight:900;font-size:14px}
+    .notice .sub{margin-top:6px;font-size:12px;color:var(--muted);line-height:1.4}
+    .red{color:var(--red);font-weight:900}
+
+    .status{display:grid;grid-template-columns:1fr;gap:10px}
+    .status .row{display:flex;justify-content:space-between;gap:12px;font-size:12px;color:var(--muted)}
+    .status .val{color:var(--fg);font-weight:800}
+    .status .val.red{color:var(--red)}
+
+    .tabs{margin-top:16px;display:flex;gap:10px}
+    .tab{
+      flex:1;border:1px solid var(--line);background:#070707;padding:12px 10px;
+      text-align:center;font-weight:900;cursor:pointer;user-select:none;
+    }
+    .tab small{display:block;font-weight:600;color:var(--muted);margin-top:6px;font-size:11px}
+    .tab.active{border-color:var(--red);box-shadow:0 0 0 1px rgba(255,43,43,.25) inset}
+
+    .item{padding:12px 8px;border-top:1px solid var(--line)}
+    .item:first-child{border-top:none}
+    .hdr{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+    .name{font-weight:900;font-size:13px;letter-spacing:.6px}
+    .tag{font-size:11px;color:var(--muted)}
+    .desc{margin-top:8px;font-size:12px;line-height:1.45}
+    .build{margin-top:8px;font-size:11px;color:var(--muted);line-height:1.5}
+
+    .footer{
+      margin-top:18px;font-size:11px;color:var(--muted);
+      border-top:1px solid var(--line);padding-top:14px;line-height:1.6;
+      display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
+      align-items:center;
+    }
+
+    /* ACCESS GATE */
+    .gate{min-height:360px;display:flex;flex-direction:column;justify-content:center;gap:14px}
+    .gate .title{font-weight:900;font-size:14px}
+    .gate .hint{font-size:12px;color:var(--muted);line-height:1.5}
+    .gate .panel{
+      margin-top:0;background:#070707;border:1px solid var(--line);padding:12px 12px;
+    }
+    .gate .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;}
+    input[type="password"]{
+      flex:1;min-width:220px;
+      background:#050505;border:1px solid var(--line);color:var(--fg);
+      padding:12px 12px;font-size:12px;outline:none;
+    }
+    .btn{
+      background:transparent;border:1px solid var(--line);
+      color:var(--fg);padding:12px 14px;font-weight:900;cursor:pointer;
+    }
+    .btn:hover{border-color:var(--red)}
+    .msg{font-size:12px;color:var(--muted);line-height:1.45;}
+    .msg.bad{color:var(--red);font-weight:900}
+    .scanline{
+      height:1px;background:linear-gradient(90deg,transparent,var(--red),transparent);
+      opacity:.35;animation:scan 2.5s linear infinite;
+    }
+    @keyframes scan{
+      0%{transform:translateY(-10px);opacity:.0}
+      25%{opacity:.35}
+      50%{transform:translateY(10px);opacity:.15}
+      100%{transform:translateY(24px);opacity:0}
+    }
+
+    /* REDACTION */
+    .redacted{ letter-spacing:2px; }
+    .unredacted{ letter-spacing:normal; }
+
+    /* tiny footer controls */
+    .ctl{display:flex;gap:10px;align-items:center}
+    .linkbtn{
+      border:1px solid var(--line);
+      background:#070707;
+      color:var(--fg);
+      padding:8px 10px;
+      font-weight:900;
+      font-size:11px;
+      cursor:pointer;
+    }
+    .linkbtn:hover{border-color:var(--red)}
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <div class="top">
+      <div class="brand">
+        <div class="t">43:11 // JIGOKU INDEX</div>
+        <div class="s">INTERNAL REFERENCE • NOINDEX • DO NOT SHARE</div>
+      </div>
+      <div class="sig">
+        <div class="clock">43:11</div>
+        <div class="node">NODE: <span class="red">43E11</span></div>
+      </div>
+    </div>
+
+    <div class="notice">
+      <div class="cmd">DON’T ASK. JUST TELL.</div>
+      <div class="sub">
+        This page is not a menu. It is an index.<br/>
+        JIGOKU items rotate. No substitutions. No reassignment.<br/>
+        <span class="red">If you found this, keep it quiet.</span>
+      </div>
+    </div>
+
+    <!-- HARD LOCK ACCESS GATE (NO BYPASS) -->
+    <div class="gate" id="gate">
+      <div class="title">ACCESS GATE // NODE 43E11</div>
+      <div class="scanline"></div>
+      <div class="hint" id="hint">
+        AUTH REQUIRED.<br/>
+        ENTER NODE KEY TO DECRYPT INDEX.<br/>
+        <span class="red">3 ATTEMPTS REMAINING.</span>
+      </div>
+
+      <div class="panel">
+        <div class="row">
+          <input id="key" type="password" autocomplete="off" placeholder="NODE KEY" />
+          <button class="btn" id="enter">ENTER</button>
+        </div>
+        <div class="msg" id="msg">STATUS: <span class="red">LOCKED</span> • LOGGING ENABLED</div>
+        <div class="msg" id="logline" style="margin-top:8px;">IP HASH: <span class="red">PENDING</span></div>
+      </div>
+    </div>
+
+    <!-- CONTENT (visible but REDACTED until authorized) -->
+    <div id="content" style="display:none;">
+
+      <!-- Update these two values manually each night -->
+      <div class="status">
+        <div class="row"><div>STATUS</div><div class="val red">SYSTEM ACTIVE</div></div>
+        <div class="row"><div>RUN</div><div class="val" id="runCounter">RUN: 000</div></div>
+        <div class="row"><div>IP HASH</div><div class="val" id="ipHashOut">████████</div></div>
+        <div class="row"><div>TONIGHT: HOT</div><div class="val">H-02 // OIL HELL</div></div>
+        <div class="row"><div>TONIGHT: COLD</div><div class="val">C-03 // ASH YOLK</div></div>
+      </div>
+
+      <div class="tabs">
+        <div class="tab active" data-tab="cold">JIGOKU — COLD <small>8 COLD HELLS</small></div>
+        <div class="tab" data-tab="hot">JIGOKU — HOT <small>8 HOT HELLS</small></div>
+      </div>
+
+      <div class="panel" id="panel-cold">
+        <div class="item">
+          <div class="hdr"><div class="name">C-01 // FROZEN EGG</div><div class="tag">COLD-HOLD SAFE</div></div>
+          <div class="desc">Jammy egg. Light salt. Buttered milk bread. Almost nothing else.</div>
+          <div class="build redacted" data-real="BUILD: jammy egg (face-out) • butter • salt • milk bread">BUILD: ███████████ • █████ • ████ • ███████</div>
+        </div>
+
+        <div class="item">
+          <div class="hdr"><div class="name">C-02 // WHITE SILENCE</div><div class="tag">COLD-HOLD SAFE</div></div>
+          <div class="desc">Minimal egg salad. White pepper. No sweetness. Tight crumb.</div>
+          <div class="build redacted" data-real="BUILD: egg salad (low kewpie) • white pepper • salt • milk bread">BUILD: ████████ • █████████ • ████ • ███████</div>
+        </div>
+
+        <div class="item">
+          <div class="hdr"><div class="name">C-03 // ASH YOLK</div><div class="tag">COLD-HOLD SAFE</div></div>
+          <div class="desc">Smoked yolk jam. Cold butter. Soft egg white. No mayo.</div>
+          <div class="build redacted" data-real="BUILD: smoked yolk jam • butter • chopped whites • milk bread">BUILD: ███████████ • █████ • ███████ • ███████</div>
+        </div>
+
+        <div class="item">
+          <div class="hdr"><div class="name">C-04 // BRINE</div><div class="tag">COLD-HOLD SAFE</div></div>
+          <div class="desc">Jammy egg + pickled daikon micro-slice. Mineral. Cold.</div>
+          <div class="build redacted" data-real="BUILD: jammy egg • daikon (thin) • salt • tiny kewpie • milk bread">BUILD: ███████ • █████ • ████ • ███████ • ███████</div>
+        </div>
+
+        <div class="item">
+          <div class="hdr"><div class="name">C-05 // MILK PRISON</div><div class="tag">COLD-HOLD SAFE</div></div>
+          <div class="desc">Egg custard spread (no mayo). Butter only. Comfort that feels trapped.</div>
+          <div class="build redacted" data-real="BUILD: custard-style egg spread • butter • milk bread">BUILD: ███████████ • █████ • ███████</div>
+        </div>
+
+        <div class="item">
+          <div class="hdr"><div class="name">C-06 // STILL WATER</div><div class="tag">COLD-HOLD SAFE</div></div>
+          <div class="desc">Egg + tofu mash. White soy. No aromatics. Nothing moves.</div>
+          <div class="build redacted" data-real="BUILD: egg/tofu mash • shiro shoyu • salt • milk bread">BUILD: █████████ • █████████ • ████ • ███████</div>
+        </div>
+
+        <div class="item">
+          <div class="hdr"><div class="name">C-07 // COLD FAT</div><div class="tag">COLD-HOLD SAFE</div></div>
+          <div class="desc">Yolk jam + extra butter. Zero acid. Rich without relief.</div>
+          <div class="build redacted" data-real="BUILD: yolk jam • heavy butter • milk bread">BUILD: ███████ • █████████ • ███████</div>
+        </div>
+
+        <div class="item">
+          <div class="hdr"><div class="name">C-08 // LAST MORNING</div><div class="tag">COLD-HOLD SAFE</div></div>
+          <div class="desc">Egg salad with a sugar ghost. Familiar, slightly wrong.</div>
+          <div class="build redacted" data-real="BUILD: egg salad • micro sugar • salt • milk bread">BUILD: ████████ • ███████ • ████ • ███████</div>
+        </div>
+      </div>
+
+      <div class="panel" id="panel-hot" style="display:none;">
+        <div class="item">
+          <div class="hdr"><div class="name">H-01 // BOILING EGG</div><div class="tag">COOK TO ORDER</div></div>
+          <div class="desc">Soft scrambled eggs. Butter. High heat. No sauce.</div>
+          <div class="build redacted" data-real="BUILD: fast scramble • butter • salt • milk bread">BUILD: █████████ • █████ • ████ • ███████</div>
+        </div>
+
+        <div class="item">
+          <div class="hdr"><div class="name">H-02 // OIL HELL</div><div class="tag">COOK TO ORDER</div></div>
+          <div class="desc">Egg fried in excess fat. Crisp edges. Minimal seasoning.</div>
+          <div class="build redacted" data-real="BUILD: fried egg (crisp edge) • fat • salt • milk bread">BUILD: ███████ • ███ • ████ • ███████</div>
+        </div>
+
+        <div class="item">
+          <div class="hdr"><div class="name">H-03 // SMOKE</div><div class="tag">COOK TO ORDER</div></div>
+          <div class="desc">Hot egg + short smoke. Bread absorbs it. No garnish.</div>
+          <div class="build redacted" data-real="BUILD: hot egg • quick smoke • butter • milk bread">BUILD: ███████ • █████████ • █████ • ███████</div>
+        </div>
+
+        <div class="item">
+          <div class="hdr"><div class="name">H-04 // WHITE HEAT</div><div class="tag">COOK TO ORDER</div></div>
+          <div class="desc">Egg + white miso butter. Savory overload. No sugar.</div>
+          <div class="build redacted" data-real="BUILD: egg • shiro miso butter • salt • milk bread">BUILD: ███ • ███████████ • ████ • ███████</div>
+        </div>
+
+        <div class="item">
+          <div class="hdr"><div class="name">H-05 // PRESSURE</div><div class="tag">COOK TO ORDER</div></div>
+          <div class="desc">Egg omelet compressed hard. Tight structure. Texture punishment.</div>
+          <div class="build redacted" data-real="BUILD: omelet slab • pressed • butter • milk bread">BUILD: ███████ • ██████ • █████ • ███████</div>
+        </div>
+
+        <div class="item">
+          <div class="hdr"><div class="name">H-06 // SALT</div><div class="tag">COOK TO ORDER</div></div>
+          <div class="desc">Aggressive salt. Fat to balance. Nothing else.</div>
+          <div class="build redacted" data-real="BUILD: salted eggs • butter • milk bread">BUILD: █████████ • █████ • ███████</div>
+        </div>
+
+        <div class="item">
+          <div class="hdr"><div class="name">H-07 // BURNT EDGE</div><div class="tag">COOK TO ORDER</div></div>
+          <div class="desc">Cooked just past ideal. Intentional browning. No apology.</div>
+          <div class="build redacted" data-real="BUILD: browned egg • butter • salt • milk bread">BUILD: █████████ • █████ • ████ • ███████</div>
+        </div>
+
+        <div class="item">
+          <div class="hdr"><div class="name">H-08 // FINAL HEAT</div><div class="tag">COOK TO ORDER</div></div>
+          <div class="desc">Chili oil drops. No buffer. Heat that lingers after silence.</div>
+          <div class="build redacted" data-real="BUILD: egg • chili oil (measured) • salt • milk bread">BUILD: ███ • ███████ • ████ • ███████</div>
+        </div>
+      </div>
+
+      <div class="footer">
+        <div>
+          <span class="red">NO REASSIGNMENTS.</span> NO EXPLANATIONS. NO MODS.<br/>
+          If you want control, order the standard Egg Sando. If you want the system, accept Jigoku.
+        </div>
+        <div class="ctl">
+          <button class="linkbtn" id="toggleRedact">REDACTED MODE: ON</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================
+    //  FAKE "IP HASH" LOGGING
+    // =========================
+    // We can't access real IP on a static page. We generate a consistent pseudo-hash per device/session.
+    function fnv1a(str){
+      let h = 0x811c9dc5;
+      for(let i=0;i<str.length;i++){
+        h ^= str.charCodeAt(i);
+        h = (h + ((h<<1) + (h<<4) + (h<<7) + (h<<8) + (h<<24))) >>> 0;
+      }
+      return ("00000000" + h.toString(16)).slice(-8).toUpperCase();
+    }
+
+    const sessionSalt = sessionStorage.getItem("JGK_SALT") || (Math.random().toString(36).slice(2,10).toUpperCase());
+    sessionStorage.setItem("JGK_SALT", sessionSalt);
+
+    const fingerprint = [
+      navigator.userAgent || "UA-NULL",
+      Intl.DateTimeFormat().resolvedOptions().timeZone || "TZ-NULL",
+      String(new Date().getTimezoneOffset()),
+      sessionSalt
+    ].join("::");
+
+    const ipHash = fnv1a(fingerprint);
+    const logline = document.getElementById("logline");
+    if(logline) logline.innerHTML = `IP HASH: <span class="red">${ipHash}</span>`;
+
+    // =========================
+    //  ACCESS GATE + ATTEMPTS
+    // =========================
+    const gate = document.getElementById('gate');
+    const content = document.getElementById('content');
+    const key = document.getElementById('key');
+    const enter = document.getElementById('enter');
+    const msg = document.getElementById('msg');
+    const hint = document.getElementById('hint');
+
+    // Change whenever (keep it simple)
+    const NODE_KEY = "43E11";
+
+    // Time-based validity window (local device time):
+    // Only valid after 22:00 and before 04:00
+    function isAfterHours(){
+      const hr = new Date().getHours();
+      return (hr >= 22 || hr < 4);
+    }
+
+    let attempts = 3;
+
+    // =========================
+    //  RUN COUNTER (increments on unlock)
+    // =========================
+    function getRun(){
+      const v = parseInt(localStorage.getItem("JGK_RUN") || "0", 10);
+      return isNaN(v) ? 0 : v;
+    }
+    function setRun(v){
+      localStorage.setItem("JGK_RUN", String(v));
+    }
+    function fmtRun(n){
+      return "RUN: " + String(n).padStart(3,"0");
+    }
+
+    // =========================
+    //  REDACTION TOGGLE
+    // =========================
+    let redactedMode = true;
+
+    function setRedaction(on){
+      redactedMode = on;
+      const btn = document.getElementById("toggleRedact");
+      if(btn) btn.textContent = `REDACTED MODE: ${on ? "ON" : "OFF"}`;
+
+      document.querySelectorAll(".build").forEach(el=>{
+        const real = el.getAttribute("data-real") || el.textContent;
+        if(on){
+          el.classList.add("redacted");
+          el.classList.remove("unredacted");
+          // keep a stable redacted look (not revealing lengths precisely)
+          el.textContent = "BUILD: ███████████ • █████ • ███████ • ███████";
+        } else {
+          el.classList.remove("redacted");
+          el.classList.add("unredacted");
+          el.textContent = real;
+        }
+      });
+    }
+
+    // =========================
+    //  UNLOCK
+    // =========================
+    function unlock(){
+      // increment run counter
+      const run = getRun() + 1;
+      setRun(run);
+
+      // show content
+      msg.classList.remove('bad');
+      msg.innerHTML = `STATUS: <span class="red">UNLOCKED</span> • ACCESS GRANTED`;
+      gate.style.display = "none";
+      content.style.display = "";
+
+      // output run + ip hash in status panel
+      const runOut = document.getElementById("runCounter");
+      if(runOut) runOut.textContent = fmtRun(run);
+      const ipOut = document.getElementById("ipHashOut");
+      if(ipOut) ipOut.textContent = ipHash;
+
+      // start in redacted mode (for safety), user can toggle OFF
+      setRedaction(true);
+
+      // hook toggle button
+      const toggle = document.getElementById("toggleRedact");
+      if(toggle){
+        toggle.addEventListener("click", ()=> setRedaction(!redactedMode));
+      }
+    }
+
+    function deny(reason){
+      attempts--;
+      msg.classList.add('bad');
+
+      if(!isAfterHours()){
+        msg.textContent = "ACCESS DENIED • TIME WINDOW CLOSED";
+        hint.innerHTML = `AUTH REQUIRED.<br/>ACCESS ENABLED <span class="red">AFTER 22:00</span>.<br/><span class="red">${attempts} ATTEMPTS REMAINING.</span>`;
+      } else {
+        msg.textContent = reason || `ACCESS DENIED • ${attempts} ATTEMPTS REMAINING`;
+        hint.innerHTML = `AUTH REQUIRED.<br/>ENTER NODE KEY TO DECRYPT INDEX.<br/><span class="red">${attempts} ATTEMPTS REMAINING.</span>`;
+      }
+
+      if(attempts > 0){
+        key.value = "";
+        key.focus();
+      } else {
+        msg.textContent = "ACCESS LOCKED • SESSION TERMINATED";
+        hint.innerHTML = `<span class="red">ACCESS LOCKED.</span><br/>NODE SECURITY ACTIVE.`;
+        key.disabled = true;
+        enter.disabled = true;
+      }
+    }
+
+    enter.addEventListener('click', () => {
+      const v = (key.value || "").trim();
+
+      // fake “logging”
+      // (kept silent; presence is implied by IP HASH line)
+
+      if(!isAfterHours()){
+        deny("ACCESS DENIED • TIME WINDOW CLOSED");
+        return;
+      }
+
+      if(v.toUpperCase() === NODE_KEY.toUpperCase()){
+        unlock();
+      } else {
+        deny();
+      }
+    });
+
+    key.addEventListener('keydown', (e) => {
+      if(e.key === "Enter") enter.click();
+    });
+
+    // =========================
+    //  TABS
+    // =========================
+    const tabs = document.querySelectorAll('.tab');
+    const cold = document.getElementById('panel-cold');
+    const hot  = document.getElementById('panel-hot');
+
+    tabs.forEach(t => t.addEventListener('click', () => {
+      tabs.forEach(x => x.classList.remove('active'));
+      t.classList.add('active');
+      const which = t.dataset.tab;
+      if(which === 'cold'){ cold.style.display = ""; hot.style.display = "none"; }
+      else { cold.style.display = "none"; hot.style.display = ""; }
+    }));
+
+    // Auto-reset lock after refresh happens naturally (no persistence of "unlocked").
+    // RUN counter persists (intentionally). Attempts reset (intentionally).
+  </script>
+</body>
+</html>
